@@ -1,6 +1,6 @@
 import pytest
 
-from calculadora import calcular_total
+from calculadora import calcular_total, obter_desconto
 
 
 def test_total_sem_desconto():
@@ -9,10 +9,22 @@ def test_total_sem_desconto():
     assert calcular_total(itens) == 25.0
 
 
-def test_total_com_dez_por_cento_de_desconto():
+def test_total_com_cupom_ASD():
     itens = [(100.0, 2), (50.0, 1)]
 
-    assert calcular_total(itens, desconto_percentual=10) == 225.0
+    assert calcular_total(
+        itens, 
+        desconto_percentual=obter_desconto('ASD')
+    ) == 225.0
+
+
+def test_total_com_cupom_QWE():
+    itens = [(100.0, 2), (50.0, 1)]
+
+    assert calcular_total(
+        itens, 
+        desconto_percentual=obter_desconto('QWE')
+    ) == 10.0
 
 
 def test_desconto_invalido():
